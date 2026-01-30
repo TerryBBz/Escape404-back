@@ -1,0 +1,17 @@
+{
+    "id": "test_buggy2",
+    "title": "Parcours sans schemaVersion",
+    "author": "Test Author",
+    "start": "p1",
+    "puzzles": {
+        "p1": {
+            "type": "text",
+            "prompt": "Ce parcours n'a pas de schemaVersion !",
+            "image": "images/test.png",
+            "routes": {
+                "test": "end_win",
+                "*": "end_lose"
+            }
+        }
+    }
+}

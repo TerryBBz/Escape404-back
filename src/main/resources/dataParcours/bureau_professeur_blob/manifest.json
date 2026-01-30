@@ -1,0 +1,51 @@
+{
+    "schemaVersion": 1,
+    "id": "bureau_professeur_blob",
+    "title": "Le Bureau du Professeur Blob",
+    "author": "Alain G. Ma",
+    "start": "p1",
+    "puzzles": {
+        "p1": {
+            "type": "qcm",
+            "prompt": "Trois clés sont posées sur la table. Une seule ouvre la porte du bureau. Laquelle choisis-tu ?",
+            "image": "images/porte.png",
+            "choices": [
+                "clé rouillée",
+                "clé dorée",
+                "clé cassée"
+            ],
+            "routes": {
+                "clé dorée": "p2",
+                "clé cassée": "p3",
+                "clé rouillée": "p1"
+            }
+        },
+        "p2": {
+            "type": "text",
+            "prompt": "Sur le tableau, tu lis : « Le double de 7, puis ajoute 2 ». Quel est le code ?",
+            "image": "images/tableau.png",
+            "routes": {
+                "16": "p4",
+                "*": "p3"
+            }
+        },
+        "p3": {
+            "type": "boolean",
+            "prompt": "Une alarme se déclenche ! Veux-tu tenter de la désactiver ?",
+            "image": "images/alarme.png",
+            "routes": {
+                "true": "p2",
+                "false": "end_lose"
+            }
+        },
+        "p4": {
+            "type": "boolean",
+            "prompt": "Le coffre est ouvert. Prends-tu le carnet du professeur ?",
+            "image": "images/coffre.png",
+            "routes": {
+                "true": "end_win",
+                "false": "end_lose"
+            }
+        }
+    }
+}

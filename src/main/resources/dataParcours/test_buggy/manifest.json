@@ -1,0 +1,36 @@
+{
+    "id": "test_buggy",
+    "title": "Parcours de Test avec Bugs",
+    "author": "Test Author",
+    "start": "p1",
+    "puzzles": {
+        "p1": {
+            "type": "slider",
+            "prompt": "Premier puzzle avec type non supporté",
+            "image": "images/test1.png",
+            "routes": {
+                "valeur1": "p2",
+                "*": "end_lose"
+            }
+        },
+        "p2": {
+            "type": "qcm",
+            "prompt": "QCM avec routes ne correspondant pas aux choix",
+            "image": "images/test2.png",
+            "choices": ["Choix A", "Choix B"],
+            "routes": {
+                "Choix C": "p3",
+                "Choix D": "p_inexistant",
+                "*": "end_lose"
+            }
+        },
+        "p3": {
+            "type": "text",
+            "image": "images/test3.png",
+            "routes": {
+                "code": "p_inexistant",
+                "*": "end_win"
+            }
+        }
+    }
+}

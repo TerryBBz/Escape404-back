@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "chateau_v1",
+  "title": "Le Mystère du Château Hanté",
+  "author": "TerryTheKing",
+  "start": "p1",
+
+  "puzzles": {
+
+    "p1": {
+    "type": "qcm",
+    "prompt": "Dans le hall d'entrée, vous découvrez un vieux coffre-fort rouillé. Sur le mur, une inscription énigmatique : 'Additionnez les chiffres de l'année de construction du château : 1847'. Quel est le code à 4 chiffres pour ouvrir le coffre ?",
+    "image": "images/coffre.png",
+    "choices": ["20", "2000", "1847", "3333"],
+    "routes": {
+        "*": "p2"
+      }
+    },
+
+    "p2": {
+    "type": "text",
+    "prompt": "Dans la bibliothèque, vous trouvez une note laissée par l'ancien propriétaire : 'Si la lune est pleine ET qu'il est minuit, alors le passage secret s'ouvre. Cette nuit, la lune est pleine mais il n'est que 23h30.' Le passage secret est-il ouvert ?",
+    "image": "images/bibliotheque.png",
+    "routes": {
+        "*": "p3"
+      }
+    },
+
+    "p3": {
+    "type": "qcm",
+    "prompt": "Dans la chambre principale, vous découvrez 4 portraits de famille accrochés au mur avec leurs dates de naissance. Pour ouvrir le mécanisme secret, vous devez actionner les leviers dans l'ordre chronologique des naissances : Marie (1823), Jean (1845), Pierre (1812), Sophie (1856). Dans quel ordre actionner les leviers ?",
+    "image": "images/chambre.png",
+    "choices": ["Pierre, Marie, Jean, Sophie", "Marcel", "Pepito", "Luc"],
+    "routes": { 
+        "Pierre, Marie, Jean, Sophie": "end_win",
+        "*": "end_lose"
+      }
+    }
+  }
+} 

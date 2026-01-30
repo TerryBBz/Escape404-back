@@ -1,0 +1,44 @@
+{
+    "schemaVersion": 1,
+    "id": "prison_abandonnee_v1",
+    "title": "La prison abandonnée",
+    "author": "Michel Git-out",
+    "start": "p1",
+    "image": "images/Prison.png",  
+    "puzzles": {
+      "p1": {
+        "type": "text",
+        "prompt": "Sur le mur de votre cellule, un code : \"Je suis le nombre de portes dans cette prison. Si j'ai 2 portes, combien ai-je de clés ?\"",
+        "image": "images/Cellule.png",
+        "routes": {
+          "2": "p2",
+          "*": "end_lose"
+        }
+      },
+      "p2": {
+        "type": "boolean",
+        "image": "images/Passage.png",
+        "prompt": "Le gardien vous montre un nombre : \"Je suis le double de 5. Suis-je 10 ?\"",
+        "routes": {
+          "true": "p3",
+          "false": "end_lose"
+        }
+      },
+      "p3": {
+        "type": "qcm",
+        "prompt": "Pour ouvrir la dernière porte, trouvez : \"Je suis un mot de 3 lettres qui signifie liberté. Qui suis-je ?\"",
+        "image": "/La_prison_abandonnee/Cour.png",
+        "choices": [
+          "mur",
+          "feu",
+          "cle"
+        ],
+        "routes": {
+          "cle": "end_win",
+          "mur": "end_lose",
+          "feu": "end_lose"
+        },
+        
+      }
+    }
+}

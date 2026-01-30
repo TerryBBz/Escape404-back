@@ -1,0 +1,176 @@
+{
+    "schemaVersion": 1,
+    "id": "ne-te-retourne-pas",
+    "title": "Ne te retourne pas",
+    "author": "Nuke Winter Team",
+    "start": "s2s1",
+    "puzzles": {
+        "s2s1": {
+            "type": "qcm",
+            "prompt": "La tempête fait rage, vous partez vous réfugier dans les bois. La chose vous suit de loin.Elle avance en marchant. Elle ne se presse pas. Comme si elle savait votre destin scellé.Vous connaissez bien ces bois, vous veniez y jouer plus petit. Un peu plus loin vers l'Ouest il y a une cabane de pêcheur où vous pourrez trouver un abri.Vous portez votre compagne blessée dans vos bras. La neige vous arrive aux genoux.",
+            "image": "s2s1.webp",
+            "damage": 0,
+            "choices": [
+                "Continuer vers la cabane"
+            ],
+            "routes": {
+                "Continuer vers la cabane": "s2s2"
+            }
+        },
+        "s2s2": {
+            "type": "text",
+            "prompt": "Vous arrivez jusqu'à la cabane, mais il y a un cadenas à code sur la porte. Vos doigts sont gelés. Vous avez un vague souvenir que le code correspond à une date de fin de guerre mondiale (WW1 ou WW2).(Chaque erreur vous coûte 10 PV à cause du froid mordant)",
+            "image": "s2s2.webp",
+            "damage": 10,
+            "routes": {
+                "1918": "s2s3",
+                "*": "s2s2"
+            }
+        },
+        "s2s3": {
+            "type": "qcm",
+            "prompt": "Vous êtes enfin à l'abri. Mais ce n'est pas fini. La jeune femme ne bouge plus, ses lèvres sont bleues. La pièce est glaciale et une odeur de fer flotte dans l'air. Au fond, une porte de cave semble entrouverte.Quelle est votre priorité ?",
+            "image": "s2s3.webp",
+            "damage": 0,
+            "choices": [
+                "S'occuper d'elle (Réchauffer / Soigner)",
+                "Fouiller la cabane et barricader la porte",
+                "Aller voir cette porte de cave entrouverte"
+            ],
+            "routes": {
+                "S'occuper d'elle (Réchauffer / Soigner)": "s2s4_soin",
+                "Fouiller la cabane et barricader la porte": "s2s4_barricade",
+                "Aller voir cette porte de cave entrouverte": "s2s4_cave"
+            }
+        },
+        "s2s4_soin": {
+            "type": "qcm",
+            "prompt": "Vous allumez un feu. Elle ouvre les yeux, terrifiée : « Il ne fallait pas entrer... C'est ici qu'Il habite. »Un bruit lourd provient de la cave. Dehors, la chose gratte à l'entrée. Vous êtes pris en étau.",
+            "image": "s2s4_soin.webp",
+            "damage": 0,
+            "choices": [
+                "Se cacher sous le lit avec elle",
+                "Prendre la hache rouillée et attendre",
+                "Fuir par la fenêtre arrière"
+            ],
+            "routes": {
+                "Se cacher sous le lit avec elle": "s2s5_cachette",
+                "Prendre la hache rouillée et attendre": "s2s5_combat",
+                "Fuir par la fenêtre arrière": "s2s5_fuite"
+            }
+        },
+        "s2s4_barricade": {
+            "type": "qcm",
+            "prompt": "Vous poussez une armoire contre la porte d'entrée. Soudain, un hurlement retentit derrière vous. La porte de la cave est grande ouverte. La jeune femme a disparu, traînée dans les ténèbres.Vous entendez ses ongles gratter le plancher.",
+            "image": "s2s4_barricade.webp",
+            "damage": 0,
+            "choices": [
+                "Plonger dans la cave pour la sauver",
+                "Profiter de la distraction pour fuir par la fenêtre"
+            ],
+            "routes": {
+                "Plonger dans la cave pour la sauver": "lose_heroic",
+                "Profiter de la distraction pour fuir par la fenêtre": "win_survivor_guilt"
+            }
+        },
+        "s2s4_cave": {
+            "type": "boolean",
+            "prompt": "Vous approchez de la porte en bois. Une odeur pestilentielle s'en échappe. Une respiration rauque se fait entendre juste de l'autre côté. Voulez-vous vraiment l'ouvrir ?",
+            "image": "s2s4_cave.webp",
+            "damage": 0,
+            "routes": {
+                "true": "lose_monster",
+                "false": "s2s3"
+            }
+        },
+        "s2s5_cachette": {
+            "type": "qcm",
+            "prompt": "Cachés sous le lit, vous voyez une créature sortir de la cave. La porte d'entrée explose et la chose de la forêt entre. Les deux monstres s'affrontent violemment ! La voie vers la fenêtre est libre quelques secondes.",
+            "image": "s2s5_cachette.webp",
+            "damage": 0,
+            "choices": [
+                "Ramper vers la fenêtre et sortir",
+                "Rester caché"
+            ],
+            "routes": {
+                "Ramper vers la fenêtre et sortir": "win_together",
+                "Rester caché": "lose_crushed"
+            }
+        },
+        "s2s5_combat": {
+            "type": "qcm",
+            "prompt": "Vous frappez la créature de la cave avec la hache ! Elle hurle, attirant l'autre monstre qui défonce l'entrée. Dans la confusion, les bêtes s'attaquent entre elles. Vous êtes blessé mais vivant. senti",
+            "image": "s2s5_combat.webp",
+            "damage": 15,
+            "choices": [
+                "Fuir avec la fille maintenant !"
+            ],
+            "routes": {
+                "Fuir avec la fille maintenant !": "win_together"
+            }
+        },
+        "s2s5_fuite": {
+            "type": "qcm",
+            "prompt": "Vous brisez la vitre et sautez dehors. Le verre vous entaille profondément la jambe et le froid brûle votre plaie, mais vous êtes dehors.",
+            "image": "end_win_injured.webp",
+            "damage": 30,
+            "routes": {
+                "terminer": "win_injured"
+            }
+        },
+        "lose_monster": {
+            "type": "qcm",
+            "prompt": "Une main pâle vous saisit à la gorge et vous tire dans l'obscurité. Vos cris sont couverts par la tempête. ",
+            "image": "end_death_monster.webp",
+            "damage": 100,
+            "routes": {
+                "terminer" : "end_lose" 
+            }
+        },
+        "lose_heroic": {
+            "type": "qcm",
+            "prompt": "Vous vous retrouvez au milieu d'une cave sombre. Vous n'avez que votre briquet pour vous éclairer. Au fond de la cave vous distinguez une silhouette monstrueuse. Vous ne remonterez jamais. ",
+            "image": "end_death_heroic.webp",
+            "damage": 100,
+            "routes": {
+                "terminer" : "end_lose"
+            }
+        },
+        "lose_crushed": {
+            "type": "qcm",
+            "prompt": "Le combat est trop violent. Le lit est détruit par les monstres, vous écrasant sur le coup. ",
+            "image": "end_death_crushed.webp",
+            "damage": 100,
+            "routes": {
+                "terminer" : "end_lose"
+            }
+        },
+        "win_together": {
+            "type": "qcm",
+            "prompt": "VICTOIRE ! Vous courrez vers le sentier. Vous êtes sauvés, ensemble. ",
+            "image": "end_win_together.webp",
+            "damage": 0,
+            "routes": {
+                "terminer" : "end_win"
+            }
+        },
+        "win_survivor_guilt": {
+            "type": "qcm",
+            "prompt": "Vous avez survécu, seul. Mais chaque nuit, vous entendez ses ongles gratter le plancher de la cabane. ",
+            "image": "end_win_survivor_guilt.webp",
+            "damage": 0,
+            "routes": {
+                "terminer" : "end_win"
+            }
+        },
+        "win_injured": {
+            "type": "qcm",
+            "prompt": "Vous perdez beaucoup de sang, mais vous atteignez la route avant de vous effondrer devant une voiture. Vous survivrez. ",
+            "image": "end_win_injured.webp",
+            "damage": 0,
+            "routes": {
+                "terminer" : "end_win"
+            }
+        }
+    }
+}   

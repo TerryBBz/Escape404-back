@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "bise_r_billes_v1",
+  "title": "Bise-R : Le Jeu des Billes Shadok",
+  "author": "Equipe Enigma",
+  "start": "p1",
+  "puzzles": {
+
+    "p1": {
+      "type": "qcm",
+      "prompt": "Un Shadok vous propose de jouer aux billes. Que faites-vous ?",
+      "image": "images/billes.png",
+      "choices": [
+        "Accepter immédiatement",
+        "Demander les règles",
+        "Refuser poliment"
+      ],
+      "routes": {
+        "Accepter immédiatement": "p2",
+        "*": "p3"
+      }
+    },
+
+    "p2": {
+      "type": "boolean",
+      "prompt": "Le terrain est parfaitement horizontal. Est-ce normal ?",
+      "image": "images/terrain.png",
+      "routes": {
+        "false": "p4",
+        "true": "p2"
+      }
+    },
+
+    "p3": {
+      "type": "text",
+      "prompt": "Le Shadok arbitre demande le score officiel. Entrez un nombre.",
+      "image": "images/score.png",
+      "routes": {
+        "7": "p2",
+        "*": "p3"
+      }
+    },
+
+    "p4": {
+      "type": "qcm",
+      "prompt": "Comment gagne-t-on au Jeu des Billes Shadok ?",
+      "image": "images/shadok_arbitre.png",
+      "choices": [
+        "En respectant les règles",
+        "En gagnant plus de billes",
+        "En affirmant très fort qu’on a gagné"
+      ],
+      "routes": {
+        "En affirmant très fort qu’on a gagné": "end_win",
+        "*": "p3"
+      }
+    }
+
+  }
+}
+
+
+

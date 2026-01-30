@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- APPENDER 1 : Affiche tous les logs dans la console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- APPENDER 2 : Écrit les erreurs Bootstrap dans un fichier -->
+    <appender name="BOOTSTRAP_ERROR_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>bootstrap-errors.log</file> <!-- Fichier créé à la racine du projet -->
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <!-- Filtre : seulement WARN et ERROR (pas INFO/DEBUG) -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+    </appender>
+
+    <!-- LOGGER spécialisé : DataBootStrap utilise les 2 appenders -->
+    <logger name="com.escape404.escape404_back.bootstrap.DataBootStrap" level="DEBUG" additivity="true">
+        <appender-ref ref="BOOTSTRAP_ERROR_FILE"/>
+    </logger>
+
+    <!-- LOGGER par défaut : toutes les autres classes utilisent juste la console -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>
